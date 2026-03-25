@@ -1,0 +1,19 @@
+package api
+
+import config.Config
+import io.ktor.client.call.*
+import io.ktor.client.request.*
+import io.ktor.http.*
+import model.AboutSpaceX
+import network.SpaceXHttpClient
+
+class SpaceXApiImpl : SpaceXApi {
+
+    private val client = SpaceXHttpClient.client
+
+    override suspend fun getAboutSpaceX(): AboutSpaceX {
+        return client.get {
+            url { path(Config.API_V4, "company") }
+        }.body()
+    }
+}
