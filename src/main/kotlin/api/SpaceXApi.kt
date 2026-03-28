@@ -3,6 +3,7 @@ package api
 import model.AboutSpaceX
 import model.Capsule
 import model.Core
+import model.Crew
 
 interface SpaceXApi {
 
@@ -11,4 +12,6 @@ interface SpaceXApi {
     suspend fun getCapsule(id: String): Capsule
     suspend fun getCores(): List<Core>
     suspend fun getCore(id: String): Core
+    suspend fun getCrew(): List<Crew>
+    suspend fun getCrew(id: String): Crew
 }

@@ -11,4 +11,6 @@ object SpaceXClient : SpacexClientBase {
     override suspend fun getCapsule(id: String) = api.getCapsule(id)
     override suspend fun getCores() = api.getCores()
     override suspend fun getCore(id: String) = api.getCore(id)
+    override suspend fun getCrew() = api.getCrew()
+    override suspend fun getCrew(id: String) = api.getCrew(id)
 }

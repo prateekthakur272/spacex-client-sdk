@@ -40,4 +40,18 @@ class SpaceXApiTest {
         val cores = api.getCore("5e9e28a2f359187f273b2642")
         println(cores)
     }
+
+    @Test
+    fun `Get All Crews`() = runBlocking {
+        val crew = api.getCrew()
+        for (crew in crew) {
+            println(crew)
+        }
+    }
+
+    @Test
+    fun `Get All Crew Id`() = runBlocking {
+        val crew = api.getCrew("5f7f158bbf32c864a529b23f")
+        println(crew)
+    }
 }
