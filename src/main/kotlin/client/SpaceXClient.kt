@@ -1,7 +1,6 @@
 package client
 
 import api.SpaceXApiImpl
-import model.Capsule
 
 object SpaceXClient : SpacexClientBase {
 
@@ -10,4 +9,6 @@ object SpaceXClient : SpacexClientBase {
     override suspend fun getAboutSpaceX() = api.getAboutSpaceX()
     override suspend fun getCapsules() = api.getCapsules()
     override suspend fun getCapsule(id: String) = api.getCapsule(id)
+    override suspend fun getCores() = api.getCores()
+    override suspend fun getCore(id: String) = api.getCore(id)
 }

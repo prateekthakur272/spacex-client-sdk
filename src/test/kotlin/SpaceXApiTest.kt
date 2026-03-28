@@ -26,4 +26,18 @@ class SpaceXApiTest {
         val capsule = api.getCapsule("5e9e2c5cf3591869b63b2670")
         println(capsule)
     }
+
+    @Test
+    fun `Get All Cores`() = runBlocking {
+        val cores = api.getCores()
+        for (core in cores) {
+            println(core)
+        }
+    }
+
+    @Test
+    fun `Get All Core By Id`() = runBlocking {
+        val cores = api.getCore("5e9e28a2f359187f273b2642")
+        println(cores)
+    }
 }
