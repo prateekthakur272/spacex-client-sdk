@@ -12,4 +12,18 @@ class SpaceXApiTest {
         val about = api.getAboutSpaceX()
         println(about)
     }
+
+    @Test
+    fun `Get All Capsules`() = runBlocking {
+        val capsules = api.getCapsules()
+        for (capsule in capsules) {
+            println(capsule)
+        }
+    }
+
+    @Test
+    fun `Get Capsule By Id`() = runBlocking {
+        val capsule = api.getCapsule("5e9e2c5cf3591869b63b2670")
+        println(capsule)
+    }
 }

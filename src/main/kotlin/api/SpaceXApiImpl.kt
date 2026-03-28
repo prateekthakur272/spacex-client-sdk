@@ -5,6 +5,7 @@ import io.ktor.client.call.*
 import io.ktor.client.request.*
 import io.ktor.http.*
 import model.AboutSpaceX
+import model.Capsule
 import network.SpaceXHttpClient
 
 class SpaceXApiImpl : SpaceXApi {
@@ -14,6 +15,18 @@ class SpaceXApiImpl : SpaceXApi {
     override suspend fun getAboutSpaceX(): AboutSpaceX {
         return client.get {
             url { path(Config.API_V4, "company") }
+        }.body()
+    }
+
+    override suspend fun getCapsules(): List<Capsule> {
+        return client.get {
+            url { path(Config.API_V4, "capsules") }
+        }.body()
+    }
+
+    override suspend fun getCapsule(id: String): Capsule {
+        return client.get {
+            url { path(Config.API_V4, "capsules", id) }
         }.body()
     }
 }
