@@ -8,6 +8,7 @@ import model.AboutSpaceX
 import model.Capsule
 import model.Core
 import model.Crew
+import model.Dragon
 import network.SpaceXHttpClient
 
 class SpaceXApiImpl : SpaceXApi {
@@ -53,6 +54,18 @@ class SpaceXApiImpl : SpaceXApi {
     override suspend fun getCrew(id: String): Crew {
         return client.get {
             url { path(Config.API_V4, "crew", id) }
+        }.body()
+    }
+
+    override suspend fun getDragons(): List<Dragon> {
+        return client.get {
+            url { path(Config.API_V4, "dragons") }
+        }.body()
+    }
+
+    override suspend fun getDragon(id: String): Dragon {
+        return client.get {
+            url { path(Config.API_V4, "dragons", id) }
         }.body()
     }
 }

@@ -54,4 +54,18 @@ class SpaceXApiTest {
         val crew = api.getCrew("5f7f158bbf32c864a529b23f")
         println(crew)
     }
+
+    @Test
+    fun `Get Dragons`() = runBlocking {
+        val dragons = api.getDragons()
+        for (dragon in dragons) {
+            println(dragon)
+        }
+    }
+
+    @Test
+    fun `Get Dragon By Id`() = runBlocking {
+        val dragon = api.getDragon("5e9d058859b1ffd8e2ad5f90")
+        println(dragon)
+    }
 }
